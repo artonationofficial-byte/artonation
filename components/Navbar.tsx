@@ -1,9 +1,12 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { LoginModalContext, QuoteModalContext } from '../App.tsx';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const loginModalContext = useContext(LoginModalContext);
+  const quoteModalContext = useContext(QuoteModalContext);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
       return document.documentElement.classList.contains('dark') || localStorage.getItem('theme') === 'dark';
@@ -11,6 +14,12 @@ const Navbar: React.FC = () => {
     return false;
   });
   const location = useLocation();
+
+  const handleBookNow = () => {
+    if (quoteModalContext) {
+      quoteModalContext.openQuoteModal();
+    }
+  };
 
   useEffect(() => {
     if (isDark) {
@@ -44,17 +53,19 @@ const Navbar: React.FC = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
+  const handleNavClick = () => {
+    window.scrollTo(0, 0);
+  };
+
   return (
     <>
       <nav className="sticky top-0 z-[60] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-pink-100 dark:border-slate-800 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 lg:h-20">
             <div className="flex items-center gap-3">
-              <Link to="/" className="flex items-center gap-2 group">
-                <div className="bg-primary-500 text-white p-2 rounded-xl w-9 h-9 lg:w-10 lg:h-10 flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform">
-                  <i className="fa-solid fa-palette text-sm lg:text-base"></i>
-                </div>
-                <span className="text-xl lg:text-2xl font-black tracking-tighter text-gray-900 dark:text-white uppercase">Artistry</span>
+              <Link to="/" onClick={handleNavClick} className="flex items-center gap-2 group">
+                <img src="/images/logo/ARTONATION.png" alt="Artonation Logo" className="w-9 h-9 lg:w-10 lg:h-10 rounded-xl shadow-lg group-hover:scale-110 transition-transform" />
+                <span className="text-xl lg:text-2xl font-black tracking-tighter text-gray-900 dark:text-white uppercase">Artonation</span>
               </Link>
             </div>
 
@@ -63,17 +74,17 @@ const Navbar: React.FC = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm font-bold transition-all relative group flex items-center gap-2 ${
-                    isActive(link.path) ? 'text-primary-600 dark:text-primary-400' : 'text-gray-500 dark:text-gray-400 hover:text-primary-500'
+                  onClick={handleNavClick}
+                  className={`text-sm font-bold transition-all relative group flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary-500 rounded px-2 py-1 ${ isActive(link.path) ? 'text-primary-600 dark:text-primary-400' : 'text-gray-500 dark:text-gray-400 hover:text-primary-500'
                   }`}
                 >
                   {link.name}
                   {link.badge && (
-                    <span className="bg-primary-500 text-white text-[8px] px-1.5 py-0.5 rounded-full font-black animate-pulse">
+                    <span className="bg-primary-500 text-white text-[8px] px-1.5 py-0.5 rounded-full font-black animate-pulse\">
                       {link.badge}
                     </span>
                   )}
-                  <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all group-hover:w-full ${isActive(link.path) ? 'w-full' : ''}`}></span>
+                  <span className={`absolute -bottom-1 left-2 h-0.5 bg-primary-500 transition-all group-hover:w-[calc(100%-1rem)] ${isActive(link.path) ? 'w-[calc(100%-1rem)]' : 'w-0'}`}></span>
                 </Link>
               ))}
             </div>
@@ -86,12 +97,12 @@ const Navbar: React.FC = () => {
               >
                 <i className={`fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} text-lg`}></i>
               </button>
-              <Link
-                to="/services"
-                className="hidden sm:inline-block bg-primary-500 hover:bg-primary-600 text-white font-black py-2.5 px-6 rounded-full shadow-lg shadow-pink-500/20 transition-all hover:scale-105 active:scale-95 text-xs lg:text-sm uppercase tracking-widest"
+              <button 
+                onClick={handleBookNow}
+                className="hidden sm:inline-block bg-primary-500 hover:bg-primary-600 text-white font-black py-2.5 px-6 rounded-full shadow-lg shadow-pink-500/20 transition-all hover:scale-105 active:scale-95 text-xs lg:text-sm uppercase tracking-widest cursor-pointer"
               >
                 Book Now
-              </Link>
+              </button>
               <button
                 onClick={() => setIsOpen(true)}
                 className="lg:hidden p-2.5 text-gray-600 dark:text-gray-300 bg-pink-50 dark:bg-slate-800 rounded-xl transition-all active:scale-90"
@@ -117,12 +128,10 @@ const Navbar: React.FC = () => {
         {/* Drawer Panel */}
         <div className={`absolute top-0 right-0 h-full w-[80%] max-w-sm bg-white dark:bg-slate-900 shadow-2xl transition-transform duration-500 ease-out transform ${isOpen ? 'translate-x-0' : 'translate-x-full'} flex flex-col p-6`}>
           <div className="flex items-center justify-between mb-10">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary-500 text-white rounded-lg flex items-center justify-center">
-                <i className="fa-solid fa-palette text-sm"></i>
-              </div>
-              <span className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tighter">Artistry</span>
-            </div>
+            <Link to="/" onClick={handleNavClick} className="flex items-center gap-2 group">
+              <img src="/images/logo/ARTONATION.png" alt="Artonation Logo" className="w-8 h-8 rounded-lg shadow-md group-hover:scale-110 transition-transform" />
+              <span className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tighter">Artonation</span>
+            </Link>
             <button 
               onClick={() => setIsOpen(false)}
               className="w-10 h-10 rounded-full bg-pink-50 dark:bg-slate-800 text-gray-400 flex items-center justify-center active:scale-90 transition-transform"
@@ -136,6 +145,7 @@ const Navbar: React.FC = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                onClick={handleNavClick}
                 className={`text-xl font-bold py-4 px-6 rounded-2xl flex items-center justify-between transition-all ${
                   isActive(link.path) 
                     ? 'bg-primary-500 text-white shadow-lg shadow-pink-500/20' 
@@ -153,17 +163,25 @@ const Navbar: React.FC = () => {
           </div>
 
           <div className="mt-auto pt-8 border-t border-pink-50 dark:border-slate-800">
-            <Link
-              to="/services"
-              className="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 py-4 rounded-2xl font-black flex items-center justify-center gap-3 active:scale-95 transition-transform"
+            <button
+              onClick={handleBookNow}
+              className="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 py-4 rounded-2xl font-black flex items-center justify-center gap-3 active:scale-95 transition-transform cursor-pointer"
             >
               BOOK YOUR SLOT 🐾
-            </Link>
+            </button>
             
             <div className="flex justify-center gap-4 mt-8">
-              {['twitter', 'instagram', 'discord'].map(social => (
-                <a key={social} href="#" className="w-12 h-12 bg-pink-50 dark:bg-slate-800 rounded-xl flex items-center justify-center text-gray-500 hover:text-primary-500 transition-colors">
-                  <i className={`fa-brands fa-${social} text-lg`}></i>
+              {[
+                { icon: 'fa-twitter', href: 'https://x.com/artonation68963' },
+                { icon: 'fa-instagram', href: 'https://www.instagram.com/?hl=en' },
+                { icon: 'fa-discord', href: 'https://discord.com/invite/4SWtBUh5aQ' },
+                { icon: 'fa-facebook', href: 'https://www.facebook.com/profile.php?id=61577453383480' },
+                { icon: 'fa-tiktok', href: 'https://www.tiktok.com/@artonationofficial?lang=en' },
+                { icon: 'fa-youtube', href: 'https://www.youtube.com/@artonationofficial' },
+                { icon: 'fa-reddit', href: 'https://www.reddit.com/user/artonationofficial/' }
+              ].map(social => (
+                <a key={social.icon} href={social.href} target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-pink-50 dark:bg-slate-800 rounded-xl flex items-center justify-center text-gray-500 hover:text-primary-500 transition-colors">
+                  <i className={`fa-brands ${social.icon} text-lg`}></i>
                 </a>
               ))}
             </div>

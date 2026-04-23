@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useContext } from 'react';
+import { QuoteModalContext } from '../App';
 
 interface ServiceItemProps {
   icon: string;
@@ -9,9 +10,10 @@ interface ServiceItemProps {
   price: string;
   includes: string[];
   process: string[];
+  onRequestQuote: () => void;
 }
 
-const ServiceCard: React.FC<ServiceItemProps> = ({ icon, title, description, turnaround, price, includes, process }) => {
+const ServiceCard: React.FC<ServiceItemProps> = ({ icon, title, description, turnaround, price, includes, process, onRequestQuote }) => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-5xl shadow-xl border border-pink-50 dark:border-slate-800 overflow-hidden flex flex-col h-full hover:shadow-2xl transition-all duration-300">
       <div className="p-8 lg:p-10 flex-grow">
@@ -63,7 +65,10 @@ const ServiceCard: React.FC<ServiceItemProps> = ({ icon, title, description, tur
         </div>
       </div>
       <div className="p-8 bg-gray-50 dark:bg-slate-950 border-t border-pink-50 dark:border-slate-800">
-        <button className="w-full py-4 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-pink-500/20 transition-all hover:scale-[1.02] active:scale-95">
+        <button 
+          onClick={onRequestQuote}
+          className="w-full py-4 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-pink-500/30 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
+        >
           Request Quote
         </button>
       </div>
@@ -72,6 +77,15 @@ const ServiceCard: React.FC<ServiceItemProps> = ({ icon, title, description, tur
 };
 
 const Services: React.FC = () => {
+  const quoteModalContext = useContext(QuoteModalContext);
+
+  const handleRequestQuote = () => {
+    if (quoteModalContext) {
+      quoteModalContext.openQuoteModal();
+    } else {
+      console.error('QuoteModalContext not available');
+    }
+  };
   const servicesData: ServiceItemProps[] = [
     {
       icon: 'fa-paw',
@@ -124,17 +138,8 @@ const Services: React.FC = () => {
       description: 'Expert guidance on art projects, creative vision development, and project management.',
       turnaround: 'Hourly/Project',
       price: 'Contact for quote',
-      includes: ['One-on-one consultation', 'Project planning', 'Creative feedback', 'Direction & guidance'],
-      process: ['Initial consultation call', 'Project assessment', 'Creative planning', 'Ongoing support', 'Project completion']
-    },
-    {
-      icon: 'fa-tv',
-      title: 'Twitch Affiliate Art Package',
-      description: 'Custom-designed Twitch branding including overlays, alerts, emotes, banners, transitions, and complete Twitch Affiliate visual identity.',
-      turnaround: '2-4 weeks',
-      price: 'Contact for quote',
-      includes: ['Channel overlays & panels', 'Custom emotes (5-10)', 'Stream alerts & notifications', 'Brand identity guidelines'],
-      process: ['Stream style consultation', 'Brand concept development', 'Asset design & creation', 'Testing & refinement', 'Final delivery & setup guide']
+      includes: [ 'Project planning', 'Creative feedback', 'Direction & guidance'],
+      process: [ 'Project assessment', 'Creative planning', 'Ongoing support', 'Project completion']
     }
   ];
 
@@ -160,7 +165,7 @@ const Services: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {servicesData.map((service, index) => (
-            <ServiceCard key={index} {...service} />
+            <ServiceCard key={index} {...service} onRequestQuote={handleRequestQuote} />
           ))}
         </div>
       </section>
@@ -245,7 +250,10 @@ const Services: React.FC = () => {
           <p className="text-gray-500 dark:text-gray-400 font-medium mb-10 text-lg">
             Choose your service and book your slot today to begin your artistic journey with us.
           </p>
-          <button className="bg-primary-500 hover:bg-primary-600 text-white text-xl font-bold py-6 px-12 rounded-full shadow-2xl shadow-pink-500/30 transition-all hover:-translate-y-1 active:scale-95">
+          <button 
+            onClick={handleRequestQuote}
+            className="bg-primary-500 hover:bg-primary-600 text-white text-xl font-bold py-6 px-12 rounded-full shadow-2xl shadow-pink-500/30 transition-all hover:-translate-y-1 active:scale-95 cursor-pointer"
+          >
             Request Custom Quote
           </button>
         </div>

@@ -10,7 +10,7 @@ interface Message {
 const Chatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'model', text: "Hey there, friend! ✨ I'm Archie, your friendly Artistry assistant. 🐾 I'm so happy you're here! How can I help you bring your amazing character to life today? We're a judgment-free zone and a proud safe space for everyone! 🏳️‍🌈" }
+    { role: 'model', text: "Hey there, friend! ✨ I'm Archie, your friendly Artonation assistant. 🐾 I'm so happy you're here! How can I help you bring your amazing character to life today? We're a judgment-free zone and a proud safe space for everyone!" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -43,7 +43,7 @@ const Chatbot: React.FC = () => {
           - Extremely upbeat and welcoming! ✨
           - Deeply supportive of all creators and their visions.
           - Use emojis frequently: 🐾, ✨, 🎨, 💖, 🌈.
-          - Always affirm that Artistry is an LGBTQIA+ Safe Space and a judgment-free, inclusive environment for everyone. 🏳️‍🌈
+          - Always affirm that Artistry is an LGBTQIA+ Safe Space and a judgment-free, inclusive environment for everyone.
           
           BUSINESS NATURE:
           - We specialize in Furry Art, Animations, Comic Art, Twitch Branding (emotes, overlays), and Digital Illustrations.
@@ -158,7 +158,7 @@ const Chatbot: React.FC = () => {
         {/* Safe Space Badge */}
         {!isOpen && (
           <div className="absolute -top-10 right-0 whitespace-nowrap bg-white dark:bg-slate-800 px-3 py-1 rounded-full text-[10px] font-bold text-primary-500 border border-pink-100 dark:border-slate-700 shadow-sm animate-bounce">
-            Safe Space 🏳️‍🌈
+            Safe Space
           </div>
         )}
         <button
